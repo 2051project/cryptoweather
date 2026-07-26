@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cryptoweather-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: CRYPTOWEATHER_API_URL
+        value: https://cryptoweather.xyz
